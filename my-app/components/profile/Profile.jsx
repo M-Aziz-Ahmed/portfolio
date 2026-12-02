@@ -7,6 +7,7 @@ import {
   FaArrowRight,
   FaWhatsapp,
   FaInstagram,
+  FaPrint,
 } from "react-icons/fa";
 import { SiNextdotjs, SiDjango } from "react-icons/si";
 
@@ -91,6 +92,10 @@ const Profile = () => {
               >
                 <FaWhatsapp className="text-base" />
                 Let&apos;s talk
+              </Link>
+              <Link href="/cv" className="btn-ghost">
+                <FaPrint className="text-base" />
+                Print CV
               </Link>
               <Link
                 href="https://www.instagram.com/azizahmed_2nd/"

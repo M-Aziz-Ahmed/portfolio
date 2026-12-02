@@ -51,7 +51,7 @@ const NavBar = () => {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl print:hidden">
       <nav className="section-shell flex h-16 items-center justify-between">
         <Link
           href="#home"

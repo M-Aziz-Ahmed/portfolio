@@ -10,7 +10,7 @@ const quickLinks = [
 
 const Footer = () => {
   return (
-    <footer className="relative border-t border-white/10 bg-slate-950">
+    <footer className="relative border-t border-white/10 bg-slate-950 print:hidden">
       <div className="section-shell py-12">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>

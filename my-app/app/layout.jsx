@@ -31,7 +31,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-screen overflow-x-hidden bg-slate-950 font-sans text-slate-100 antialiased">
         <NavBar />
-        <main className="pt-16">{children}</main>
+        <main className="pt-16 print:pt-0">{children}</main>
         <Footer />
       </body>
     </html>

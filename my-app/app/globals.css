@@ -125,3 +125,46 @@ body {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Printable CV */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  .cv-root {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .cv-sheet {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .cv-sheet * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}
+
