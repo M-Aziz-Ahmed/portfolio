@@ -2,269 +2,126 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Fix the sidebar on the left */
-.fixed-sidebar {
-  position: fixed;
-  /* top: 0; */
-  /* left: 0; */
-  height: 100vh !important;  /* Make the sidebar full-height */
-  overflow-y: auto;
-  z-index: 1000; /* Make sure it stays above the content */
+:root {
+  --background: #030712;
+  --foreground: #f8fafc;
 }
 
-/* Make the main content area scrollable */
-.main-content {
-  margin-left: 16.66667%;  /* Offset for the sidebar */
-  padding-top: 20px;
-  overflow-y: auto;  /* Allow scrolling in the content area */
-  height: 100vh;  /* Ensure the content takes full viewport height */
-  position: relative;  /* Ensures the content area scrolls independently */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #334155 transparent;
 }
 
-/* Optional: For small screens, you may want to make the sidebar collapsible */
-@media (max-width: 992px) {
-  .fixed-sidebar {
-    width: 100%;  /* Make the sidebar take full width on smaller screens */
-    position: relative;
-  }
-
-  .main-content {
-    margin-left: 0;  /* Remove offset for smaller screens */
-  }
-}
-/* Fix the sidebar on the left */
-.fixed-sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;  /* Make the sidebar full-height */
-  overflow-y: auto;  /* Ensure scrolling if the sidebar content overflows */
-  z-index: 1000; /* Make sure it stays above the content */
-}
-
-/* Make the main content area scrollable */
-.main-content {
-  margin-left: 16.66667%;  /* Offset for the sidebar */
-  padding-top: 20px;
-  overflow-y: auto;  /* Allow scrolling in the content area */
-  height: 100vh;  /* Ensure the content takes full viewport height */
-  position: relative;  /* Ensures the content area scrolls independently */
-}
-
-/* Optional: For small screens, you may want to make the sidebar collapsible */
-@media (max-width: 992px) {
-  .fixed-sidebar {
-    width: 100%;  /* Make the sidebar take full width on smaller screens */
-    position: relative;
-  }
-
-  .main-content {
-    margin-left: 0;  /* Remove offset for smaller screens */
-  }
-}
-
-/* Apply smooth scrolling globally */
 html {
   scroll-behavior: smooth;
-}
-.card:hover {
-  transform: scale(1.05);
-  transition: transform 0.3s ease-in-out;
-}
-.cer:hover{
-  transform: scale(1.09);
-  transition: transform 0.3s ease-in-out;
+  scroll-padding-top: 5.5rem;
 }
 
-
-/* Modal Styles */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-.modal-box {
-  background-color: #2c3e50;
-  padding: 30px;
-  border-radius: 10px;
-  max-width: 800px;
-  width: 90%;
-  color: white;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.card-body:hover {
-  background-color: #343a40;
-}
-
-.card {
-  cursor: pointer;
-  transition: transform 0.3s ease-in-out;
-}
-
-.card .h4:hover {
-  color: #ff6600;
-}
-
-/* Button Styles */
-.btn-outline-warning {
-  border-color: #ff6600;
-  color: #ff6600;
-}
-
-.btn-outline-warning:hover {
-  background-color: #ff6600;
-  color: white;
-}
-
-/* Close Button Styling */
-.btn-secondary {
-  background-color: #bdc3c7;
-  color: black;
-  border: none;
-}
-
-.btn-secondary:hover {
-  background-color: #95a5a6;
-}
-
-/* Background for Profile */
-#profile {
-  background: url('/path/to/your/background-image.jpg') center/cover no-repeat; /* Optional: you can add a background image here */
+::selection {
+  background-color: rgba(249, 115, 22, 0.35);
   color: #fff;
-  padding: 50px 0;
-  position: relative;
 }
 
-.background-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.4); /* Dark overlay for readability */
-  z-index: -1; /* This makes the overlay stay behind the content */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
 
-/* Text Animation */
-.fadeInUp {
-  animation: fadeInUp 1s ease-out forwards; /* Ensures the animation doesn't reverse */
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(30px); /* Start position below */
+::-webkit-scrollbar-thumb {
+  background-color: #334155;
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #475569;
+}
+
+@layer components {
+  .section-shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
-  100% {
-    opacity: 1;
-    transform: translateY(0); /* Final position is normal */
+
+  .section-pad {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-300;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold tracking-tight text-white sm:text-4xl;
+  }
+
+  .section-subtitle {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-slate-400;
+  }
+
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-sm;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 via-amber-300 to-brand-500 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-brand-500/25 transition hover:-translate-y-0.5 hover:shadow-brand-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-brand-400/60 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950;
+  }
+
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition hover:-translate-y-0.5 hover:border-brand-400/60 hover:text-brand-300;
   }
 }
 
-.text-warning {
-  color: #ff6600; /* Accent color for your name */
-}
-
-h1 {
-  font-size: 3rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-}
-
-h4 {
-  font-size: 1.25rem;
-  line-height: 1.6;
-}
-
-/* Hover Effects for Text */
-h1:hover {
-  color: #ff6600; /* Accent color for hover */
-  cursor: pointer;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  h1 {
-    font-size: 2.5rem;
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 64px 64px;
   }
-  h4 {
-    font-size: 1.1rem;
-    margin: 0 20px;
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
-/* Horizontal line (hr) styling */
-hr.text-light {
-  border-color: #f8f9fa;
-  width: 10%;
-  margin: 20px auto;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
-
-
-/* Adding transition and hover effects */
-.nav-link {
-  transition: all 0.3s ease;
-  font-size: 2rem;
-}
-
-.nav-item:hover {
-  transform: scale(1.1);
-  background-color: rgba(255, 255, 255, 0.1); /* Light background on hover */
-}
-
-.nav-item.active {
-  background-color: #f8f9fa; /* Active background color */
-}
-
-/* Customize colors for the dark and light themes */
-.bg-dark {
-  background-color: #333 !important;
-}
-
-.bg-light {
-  background-color: #fff !important;
-}
-
-.text-dark {
-  color: #333 !important;
-}
-
-.text-light {
-  color: #fff !important;
-}
-
-.text-primary {
-  color: #007bff !important;
-}
-
-.text-success {
-  color: #28a745 !important;
-}
-
-.text-danger {
-  color: #dc3545 !important;
-}
-
-.text-warning {
-  color: #ffc107 !important;
-}
-
-
-
-

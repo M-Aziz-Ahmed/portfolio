@@ -1,46 +1,131 @@
-import { FaHtml5, FaCss3Alt, FaJs, FaReact, FaBootstrap, FaPython } from 'react-icons/fa';  // Font Awesome icons
-import { SiNextdotjs, SiDjango, SiFigma } from 'react-icons/si'; // Other useful icons
+import {
+  FaHtml5,
+  FaCss3Alt,
+  FaJs,
+  FaReact,
+  FaBootstrap,
+  FaPython,
+} from "react-icons/fa";
+import { SiNextdotjs, SiDjango, SiFigma } from "react-icons/si";
+
+const skills = [
+  {
+    name: "HTML",
+    icon: <FaHtml5 />,
+    color: "text-orange-400",
+    description: "Semantic, accessible markup with HTML5.",
+    progress: 90,
+  },
+  {
+    name: "CSS",
+    icon: <FaCss3Alt />,
+    color: "text-sky-400",
+    description: "Modern layouts with Flexbox, Grid and animations.",
+    progress: 90,
+  },
+  {
+    name: "JavaScript",
+    icon: <FaJs />,
+    color: "text-yellow-400",
+    description: "Dynamic, interactive client-side experiences.",
+    progress: 75,
+  },
+  {
+    name: "React",
+    icon: <FaReact />,
+    color: "text-cyan-400",
+    description: "Component-driven interfaces and state management.",
+    progress: 75,
+  },
+  {
+    name: "Next.js",
+    icon: <SiNextdotjs />,
+    color: "text-slate-100",
+    description: "Fast, scalable full-stack web applications.",
+    progress: 75,
+  },
+  {
+    name: "Bootstrap",
+    icon: <FaBootstrap />,
+    color: "text-violet-400",
+    description: "Responsive, mobile-first design systems.",
+    progress: 90,
+  },
+  {
+    name: "Django",
+    icon: <SiDjango />,
+    color: "text-emerald-400",
+    description: "Robust backend APIs with Python and Django.",
+    progress: 70,
+  },
+  {
+    name: "Figma",
+    icon: <SiFigma />,
+    color: "text-pink-400",
+    description: "Clean UI design and prototyping.",
+    progress: 60,
+  },
+  {
+    name: "Python",
+    icon: <FaPython />,
+    color: "text-blue-400",
+    description: "Scripting, data handling and backend logic.",
+    progress: 70,
+  },
+];
 
 const Skills = () => {
-  const skills = [
-    { name: 'HTML', icon: <FaHtml5 />, description: 'Proficient in HTML5, structuring web pages.', progress:'90' },
-    { name: 'CSS', icon: <FaCss3Alt />, description: 'Advanced styling with CSS3, Flexbox, and Grid.', progress:'90'  },
-    { name: 'JavaScript', icon: <FaJs />, description: 'Strong knowledge of JavaScript for dynamic web applications.', progress:'60'  },
-    { name: 'React', icon: <FaReact />, description: 'Experience building dynamic UIs using React.', progress:'70'  },
-    { name: 'Next.js', icon: <SiNextdotjs />, description: 'Building fast, scalable web applications using Next.js.', progress:'70'  },
-    { name: 'Bootstrap', icon: <FaBootstrap />, description: 'Responsive web design with Bootstrap.', progress:'90'  },
-    { name: 'Django', icon: <SiDjango />, description: 'Backend development with Django and Python.', progress:'70'  },
-    { name: 'Figma', icon: <SiFigma />, description: 'For graphic designing.', progress:'50'  },
-  ];
-
   return (
-    <div className="container text-white" id="skills">
-      <div className="my-5">
-        <h1 className="h1">Skill Set</h1>
-        <hr className="mb-5" />
-      </div>
+    <section id="skills" className="section-pad border-t border-white/5">
+      <div className="section-shell">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span className="eyebrow">Toolkit</span>
+            <h2 className="section-title mt-4">Skills &amp; Technologies</h2>
+            <p className="section-subtitle">
+              The tools and frameworks I reach for when building reliable,
+              modern web products.
+            </p>
+          </div>
+        </div>
 
-      <div className="row">
-        {skills.map((skill, index) => (
-          <div key={index} className="col-mb-4 col-6 col-lg-3 mb-4">
-            <div className="card bg-dark text-white shadow-lg">
-              <div className="card-body text-center">
-                <div className="mb-3" style={{ fontSize: '3rem' }}>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skills.map((skill) => (
+            <div
+              key={skill.name}
+              className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-1 hover:border-brand-400/40 hover:bg-white/[0.05]"
+            >
+              <div className="flex items-center gap-3">
+                <span
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-2xl ${skill.color}`}
+                >
                   {skill.icon}
-                </div>
-                <h3 className="h4">{skill.name}</h3>
-                <p>{skill.description}</p>
-                {/* Optional: You can add a progress bar here if you'd like */}
-                <div className="progress mt-3" style={{ height: '5px' }}>
-                  <div className="progress-bar" role="progressbar" style={{ width: `${skill.progress}%` }} />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-white">
+                    {skill.name}
+                  </h3>
+                  <p className="text-xs text-slate-400">
+                    {skill.progress}% proficiency
+                  </p>
                 </div>
               </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                {skill.description}
+              </p>
+
+              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-brand-500 to-amber-400 transition-all duration-700 group-hover:from-brand-400 group-hover:to-amber-300"
+                  style={{ width: `${skill.progress}%` }}
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-      <hr className="mt-5" />
-    </div>
+    </section>
   );
 };
 

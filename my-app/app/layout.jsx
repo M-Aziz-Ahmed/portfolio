@@ -1,24 +1,38 @@
+import localFont from "next/font/local";
 import NavBar from "@/components/navbar/NavBar";
+import Footer from "@/components/footer/Footer";
 import "./globals.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+
+const geistSans = localFont({
+  src: "./fonts/GeistVF.woff",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  display: "swap",
+});
+
+const geistMono = localFont({
+  src: "./fonts/GeistMonoVF.woff",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  display: "swap",
+});
+
+export const metadata = {
+  title: "Syed Muhammad Aziz Ahmed — Full-Stack Developer",
+  description:
+    "Full-stack web developer specialising in React, Next.js and Django. Building fast, accessible and user-friendly web applications since 2018.",
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className="bg-dark">
-        <div className="container-fluid p-0">
-          <div className="row m-0">
-            {/* Sidebar */}
-            <div className="col-lg-2 p-0 fixed-sidebar">
-              <NavBar />
-            </div>
-
-            {/* Main Content Area */}
-            <div className="col-lg-10 offset-lg-2 p-4 main-content">
-              {children}
-            </div>
-          </div>
-        </div>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body className="min-h-screen overflow-x-hidden bg-slate-950 font-sans text-slate-100 antialiased">
+        <NavBar />
+        <main className="pt-16">{children}</main>
+        <Footer />
       </body>
     </html>
   );
