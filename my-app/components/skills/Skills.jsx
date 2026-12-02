@@ -5,8 +5,17 @@ import {
   FaReact,
   FaBootstrap,
   FaPython,
+  FaPhp,
+  FaDatabase,
 } from "react-icons/fa";
-import { SiNextdotjs, SiDjango, SiFigma } from "react-icons/si";
+import {
+  SiNextdotjs,
+  SiDjango,
+  SiFigma,
+  SiTailwindcss,
+  SiMongodb,
+  SiMysql,
+} from "react-icons/si";
 
 const skills = [
   {
@@ -52,6 +61,13 @@ const skills = [
     progress: 90,
   },
   {
+    name: "Tailwind CSS",
+    icon: <SiTailwindcss />,
+    color: "text-sky-300",
+    description: "Utility-first styling for fast, consistent interfaces.",
+    progress: 80,
+  },
+  {
     name: "Django",
     icon: <SiDjango />,
     color: "text-emerald-400",
@@ -71,6 +87,34 @@ const skills = [
     color: "text-blue-400",
     description: "Scripting, data handling and backend logic.",
     progress: 70,
+  },
+  {
+    name: "PHP",
+    icon: <FaPhp />,
+    color: "text-indigo-400",
+    description: "Server-side scripting for dynamic web applications.",
+    progress: 60,
+  },
+  {
+    name: "SQL",
+    icon: <FaDatabase />,
+    color: "text-slate-300",
+    description: "Relational database querying and data modelling.",
+    progress: 65,
+  },
+  {
+    name: "MySQL",
+    icon: <SiMysql />,
+    color: "text-cyan-400",
+    description: "Designing and managing relational databases.",
+    progress: 65,
+  },
+  {
+    name: "MongoDB",
+    icon: <SiMongodb />,
+    color: "text-emerald-400",
+    description: "Document-based NoSQL data storage with MongoDB.",
+    progress: 60,
   },
 ];
 
